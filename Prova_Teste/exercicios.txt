@@ -1,0 +1,22 @@
+QUESTÃO 1: Funções Agregadas, Agrupamento, HAVING e VIEW (2,5)
+
+Crie uma VIEW que exiba o código da categoria, o descritivo da categoria, a soma total de exemplares emprestados (campo quantidade da tabela itens_emprestimos) e a quantidade de títulos diferentes emprestados em cada categoria. A consulta deve exibir apenas as categorias que tiveram mais de 5 exemplares emprestados no total, ordenadas do maior para o menor total de exemplares emprestados
+
+
+QUESTÃO 2: Subquery 
+
+Gere um relatório financeiro de inadimplência que exiba o código do aluno, o nome do aluno, o nome do seu curso e o valor total pago em multas por ele (soma de valor_multa). Exiba apenas os alunos cujo valor total de multas seja superior à média de valor das multas de todos os empréstimos que tiveram multa aplicada (ou seja, considerando apenas empréstimos com valor_multa > 0 na subquery). Formate o total de multas como moeda brasileira concatenada com 'R$' e ordene do maior para o menor valor
+
+
+QUESTÃO 3: Stored Procedure
+
+Crie uma Stored Procedure que receba como parâmetro de entrada o código de uma categoria. A procedure deve realizar duas validações encadeadas:
+
+1ª Validação: Verificar se a categoria informada está cadastrada na tabela categorias. Caso não esteja, exibir a mensagem 'Categoria não cadastrada!' (com alias msg).
+
+2ª Validação: Caso a categoria exista, verificar se existem livros vinculados a ela na tabela livros. Caso não existam livros nessa categoria, exibir a mensagem 'Não existem livros cadastrados para esta categoria!'. Caso ambas as validações sejam satisfeitas, listar o código do livro, o título, o estoque disponível e a razão social da editora. Apresente os comandos CALL para testar os cenários
+
+
+QUESTÃO 4: Trigger (2,5)
+
+Crie um gatilho (trigger) que consulte o estoque_disponível atual do livro na tabela livros e verifique se a quantidade solicitada no empréstimo é maior do que o estoque disponível. Caso a quantidade solicitada seja superior ao estoque disponível, o trigger deve abortar a operação disparando um erro personalizado com SIGNAL SQLSTATE '45000' e a mensagem 'Estoque insuficiente para realizar o empréstimo deste livro!'. Em seguida, escreva um comando INSERT que provoque o disparo e o bloqueio pelo gatilho
